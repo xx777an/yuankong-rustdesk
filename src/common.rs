@@ -130,6 +130,12 @@ pub fn init_sodium() {
 }
 
 pub fn global_init() -> bool {
+    // Modified by Yuankong fork (2027-01-01): set the fork app name before any
+    // config/service path is derived, so CLI/service/UI all share one brand.
+    // load_custom_client() after this still overrides it for custom clients.
+    if hbb_common::config::APP_NAME.read().unwrap().as_str() == "RustDesk" {
+        *hbb_common::config::APP_NAME.write().unwrap() = "远控".to_owned();
+    }
     init_sodium();
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
@@ -1253,7 +1259,15 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    hbb_common::config::APP_NAME.read().unwrap().clone()
+    // Modified by Yuankong fork (2027-01-01): return the fork brand before Flutter
+    // initialize() runs (CLI install/service paths). is_rustdesk() still checks the
+    // raw APP_NAME so custom clients continue to work.
+    let name = hbb_common::config::APP_NAME.read().unwrap().clone();
+    if name == "RustDesk" {
+        "远控".to_owned()
+    } else {
+        name
+    }
 }
 
 #[inline]

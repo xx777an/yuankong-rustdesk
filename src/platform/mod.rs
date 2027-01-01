@@ -41,6 +41,11 @@ use std::sync::{Arc, Mutex};
 #[cfg(any(windows, target_os = "macos"))]
 fn validate_install_app_name(app_name: &str) -> ResultType<()> {
     let mut bytes = app_name.bytes();
+    // Modified by Yuankong fork (2027-01-01): allow the fork's own Chinese brand name.
+    #[cfg(windows)]
+    if app_name == "远控" {
+        return Ok(());
+    }
     let Some(first) = bytes.next() else {
         hbb_common::bail!("Application name must not be empty.");
     };

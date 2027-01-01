@@ -1,7 +1,7 @@
 ; Modified by Yuankong fork (2027-01-01): Windows client installer.
 #define AppName "远控"
 #define AppVersion "1.5.5"
-#define AppExe "rustdesk.exe"
+#define AppExe "远控.exe"
 #define SourceDir "..\..\flutter\build\windows\x64\runner\Release"
 
 [Setup]
@@ -40,7 +40,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut for 远控"; GroupDescription: "Additional tasks:"
 
 [Files]
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\*"; Excludes: "rustdesk.exe"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\rustdesk.exe"; DestName: "远控.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\LICENCE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "SOURCE-OFFER.txt"; DestDir: "{app}"; Flags: ignoreversion
@@ -50,5 +51,14 @@ Name: "{group}\远控"; Filename: "{app}\{#AppExe}"
 Name: "{group}\远控 源码与许可说明"; Filename: "{app}\SOURCE-OFFER.txt"
 Name: "{autodesktop}\远控"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
+[Registry]
+Root: HKLM; Subkey: "Software\远控\InstallState\远控"; ValueType: string; ValueName: "InstallLocation"; ValueData: "{app}"; Flags: uninsdeletekey
+
 [Run]
+Filename: "{app}\{#AppExe}"; Parameters: "--install-service"; Flags: runhidden waituntilterminated
 Filename: "{app}\{#AppExe}"; Description: "Launch 远控"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+Filename: "{sys}\sc.exe"; Parameters: "stop 远控"; Flags: runhidden; RunOnceId: "StopYuankongService"
+Filename: "{sys}\sc.exe"; Parameters: "delete 远控"; Flags: runhidden; RunOnceId: "DeleteYuankongService"
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM 远控.exe"; Flags: runhidden; RunOnceId: "KillYuankong"
