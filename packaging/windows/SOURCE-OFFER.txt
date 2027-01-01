@@ -1,0 +1,12 @@
+﻿远控（基于 RustDesk 1.5.5 的修改版）
+
+本软件按 GNU Affero General Public License v3（AGPL-3.0-only）发布。
+安装目录内附有 LICENCE 与 NOTICE。
+
+对应源代码获取地址：
+https://github.com/xx777an/yuankong-rustdesk
+
+内网镜像（备用）：
+http://192.168.6.2:3000/xujie/yuankong-rustdesk
+
+修改记录与构建说明见源码仓库的 docs/MODIFICATIONS.md、docs/DEPLOY.md。

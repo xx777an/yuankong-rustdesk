@@ -1,0 +1,14 @@
+Yuankong remote desktop fork
+===========================
+
+This product is a modified fork of RustDesk 1.5.5
+(https://github.com/rustdesk/rustdesk, commit c8fcee54fa301850cbe22190e0c2dc38ba4f67bf).
+Original copyright and license notices are retained.
+
+License: GNU Affero General Public License v3 (AGPL-3.0-only). See LICENCE.
+
+Corresponding source code for this fork (including modifications) is available at:
+https://github.com/xx777an/yuankong-rustdesk
+
+The RustDesk name, logo and other trademarks belong to their respective owners
+and are not used to endorse this fork.
