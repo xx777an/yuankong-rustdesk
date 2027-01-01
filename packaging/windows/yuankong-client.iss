@@ -62,3 +62,16 @@ Filename: "{app}\{#AppExe}"; Description: "Launch 远控"; Flags: nowait postins
 Filename: "{sys}\sc.exe"; Parameters: "stop 远控"; Flags: runhidden; RunOnceId: "StopYuankongService"
 Filename: "{sys}\sc.exe"; Parameters: "delete 远控"; Flags: runhidden; RunOnceId: "DeleteYuankongService"
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM 远控.exe"; Flags: runhidden; RunOnceId: "KillYuankong"
+
+[Code]
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  { Stop the running service/UI before replacing files so in-place upgrades do not fail with access denied. }
+  Exec(ExpandConstant('{sys}\sc.exe'), 'stop 远控', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(2000);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM 远控.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(500);
+  Result := '';
+end;
